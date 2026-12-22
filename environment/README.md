@@ -71,7 +71,7 @@ The simulation results and performance graphs are stored in the repository root 
 
 ## 7. How to Run
 
-Open `traffic_simulation.ipynb` in Google Colab and run the notebook cells in order.
+Open `traffic_environment.ipynb` in Google Colab and run the notebook cells in order.
 
 The standalone Python module can also be imported into another Python script:
 
