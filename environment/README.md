@@ -54,19 +54,20 @@ The simulation was evaluated over 50 steps.
 
 ## 5. Performance Visualizations
 
-The `results` files contain:
+The simulation results and performance graphs are stored in the repository root directory.
 
-- Queue Length over time.
-- Waiting Indicator over time.
-- Vehicles Passed per step.
-- Green Light Distribution.
+- `queue_length.png`: Queue length over time.
+- `waiting_indicator.png`: Waiting indicator over time.
+- `vehicles_passed.png`: Vehicles passed per simulation step.
+- `green_light_distribution.png`: Green light distribution between the two roads.
 
 ## 6. Files
 
-- `traffic_environment.py`: Python implementation of the intelligent agents and traffic environment.
-- `traffic_simulation.ipynb`: Complete simulation notebook.
-- `results/simulation_results.csv`: Recorded simulation results.
-- `results/graphs/`: Performance visualization files.
+- `environment/traffic_environment.py`: Python implementation of the intelligent agents and traffic environment.
+- `environment/README.md`: Documentation for this module.
+- `traffic_environment.ipynb`: Complete simulation notebook.
+- `simulation_results.csv`: Recorded simulation results.
+- The four PNG files: Performance visualization graphs.
 
 ## 7. How to Run
 
