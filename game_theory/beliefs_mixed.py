@@ -81,7 +81,12 @@ class BeliefTracker:
 
     def get_belief(self, observer_road, opponent_queue=None, opponent_waiting=None,
                    opponent_pressure=None, pressure_weight=None):
-        opp = ROAD_B if observer_road == ROAD_A else ROAD_A
+        if observer_road == ROAD_A:
+            opp = ROAD_B
+        elif observer_road == ROAD_B:
+            opp = ROAD_A
+        else:
+            raise ValueError(f"Unknown observer_road: {observer_road!r}. Expected {ROAD_A!r} or {ROAD_B!r}.")
         hist = self.history[opp]
         if not hist and self.alpha == 0.0:
             p_hist = 0.5
@@ -110,10 +115,12 @@ def calculate_expected_payoffs(payoff_matrix, opponent_belief, player=ROAD_A, ac
             a0: p_opp * mat_a[0][0] + (1.0 - p_opp) * mat_a[0][1],
             a1: p_opp * mat_a[1][0] + (1.0 - p_opp) * mat_a[1][1],
         }
-    return {
-        a0: p_opp * mat_b[0][0] + (1.0 - p_opp) * mat_b[1][0],
-        a1: p_opp * mat_b[0][1] + (1.0 - p_opp) * mat_b[1][1],
-    }
+    if player == ROAD_B:
+        return {
+            a0: p_opp * mat_b[0][0] + (1.0 - p_opp) * mat_b[1][0],
+            a1: p_opp * mat_b[0][1] + (1.0 - p_opp) * mat_b[1][1],
+        }
+    raise ValueError(f"Unknown player: {player!r}. Expected {ROAD_A!r} or {ROAD_B!r}.")
 
 
 # 3. Analytical 2x2 Mixed Strategy Nash Equilibrium (MSNE)
